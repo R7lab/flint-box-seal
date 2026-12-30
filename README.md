@@ -2,6 +2,8 @@
 
 > **Zero-Key Deal-Room Firewall for Box on Fly.io Sprites**
 
+[![PQC TLS r7ai.xyz](https://pqc.r7ai.xyz/badge/r7ai.xyz.svg)](https://pqc.r7ai.xyz/badge)
+
 ![Flint Box-Seal — Zero-Key Deal-Room Firewall for Box on Fly.io Sprites](assets/og.png)
 
 Built for **Fly.io Hack-mas 2026** targeting the **$1,500 Box Partner Prize** (plus main pool eligibility).
