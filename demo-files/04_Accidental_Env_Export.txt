@@ -1,0 +1,15 @@
+# Staging Environment Diagnostic Export (Accidental Upload — SYNTHETIC DEMO)
+# NOTE: All values below are official public documentation examples, NOT real credentials.
+# Generated: 2026-12-29T18:10:00Z
+NODE_ENV=staging
+SERVICE_NAME=deal-room-worker
+UPSTREAM_HOST=cloudflare.com
+
+# Official AWS documentation example access key ID (publicly documented fake key):
+AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE
+
+# Synthetic Stripe-shaped placeholder token (zero-filled demo marker):
+STRIPE_EXAMPLE=sk_test_DEMO_000000000000000000000000
+
+# Synthetic marker for automated DLP verification:
+DEMO_INTERNAL_TOKEN=SYNTHETIC_DEMO_KEY_NOT_REAL_000000000000000000000000

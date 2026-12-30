@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flint Box-Seal — Zero-Key Deal-Room Firewall for Box on Fly.io Sprites</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23090B12'/%3E%3Cpath d='M16 4l10 4v7c0 6.5-4.3 11.4-10 13-5.7-1.6-10-6.5-10-13V8l10-4z' fill='%230061D5' stroke='%2322C55E' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #090B12;
+    --panel: #101522;
+    --panel-2: #141B2D;
+    --border: rgba(148, 163, 184, 0.16);
+    --text: #F1F5F9;
+    --muted: #94A3B8;
+    --box-blue: #0061D5;
+    --box-blue-glow: rgba(0, 97, 213, 0.35);
+    --emerald: #22C55E;
+    --emerald-bg: rgba(34, 197, 94, 0.12);
+    --amber: #F59E0B;
+    --amber-bg: rgba(245, 158, 11, 0.12);
+    --ember: #FF5A1F;
+    --ember-bg: rgba(255, 90, 31, 0.14);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .shell {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 20px 20px 60px;
+  }
+  .hero {
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    background: #07090F;
+    min-height: 248px;
+    display: flex;
+    align-items: flex-end;
+    margin-bottom: 20px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+  .hero img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 66% 50%;
+    opacity: 0.88;
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(95deg, rgba(9,11,18,0.92) 0%, rgba(9,11,18,0.68) 46%, rgba(9,11,18,0.16) 100%),
+                linear-gradient(180deg, rgba(9,11,18,0.1) 0%, rgba(9,11,18,0.72) 100%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 28px 30px;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #93C5FD;
+    background: rgba(0, 97, 213, 0.18);
+    border: 1px solid rgba(59, 130, 246, 0.4);
+    border-radius: 999px;
+    padding: 4px 12px;
+    margin-bottom: 10px;
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--emerald);
+    box-shadow: 0 0 8px var(--emerald);
+  }
+  h1 {
+    margin: 0 0 6px;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+  .subtitle {
+    margin: 0;
+    color: #CBD5E1;
+    font-size: 15px;
+    max-width: 600px;
+  }
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .chip {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: rgba(16, 21, 34, 0.85);
+    color: #E2E8F0;
+  }
+  .chip-blue { border-color: rgba(0,97,213,0.65); color: #93C5FD; }
+  .chip-green { border-color: rgba(34,197,94,0.5); color: #86EFAC; }
+  .chip-amber { border-color: rgba(245,158,11,0.5); color: #FDE68A; }
+  .hero-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  button {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 13px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  button:active { transform: translateY(1px); }
+  button:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-primary {
+    background: var(--box-blue);
+    color: #fff;
+    box-shadow: 0 8px 24px var(--box-blue-glow);
+  }
+  .btn-primary:hover:not(:disabled) { background: #1473E6; }
+  .btn-ghost {
+    background: rgba(16, 21, 34, 0.9);
+    color: var(--text);
+    border-color: var(--border);
+  }
+  .btn-ghost:hover:not(:disabled) { border-color: rgba(148,163,184,0.45); }
+  .btn-sm {
+    padding: 7px 12px;
+    font-size: 12px;
+    border-radius: 8px;
+  }
+
+  .banner-note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    background: rgba(245, 158, 11, 0.07);
+    color: #FDE68A;
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+
+  .grid-main {
+    display: grid;
+    grid-template-columns: 1.05fr 1.25fr;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 920px) {
+    .grid-main { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 20px;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #E2E8F0;
+  }
+  .card-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .file-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .file-row {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    transition: border-color 0.15s ease;
+  }
+  .file-row.active { border-color: var(--box-blue); }
+  .file-name {
+    font-weight: 600;
+    font-size: 13.5px;
+    word-break: break-all;
+  }
+  .file-sub {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .file-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .b-pass { background: var(--emerald-bg); color: var(--emerald); border: 1px solid rgba(34,197,94,0.45); }
+  .b-warn { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,158,11,0.45); }
+  .b-quarantine { background: var(--ember-bg); color: var(--ember); border: 1px solid rgba(255,90,31,0.55); }
+  .b-idle { background: rgba(148,163,184,0.12); color: #CBD5E1; border: 1px solid var(--border); }
+
+  .verdict-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+  .verdict-big {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .v-pass { color: var(--emerald); }
+  .v-warn { color: var(--amber); }
+  .v-quarantine { color: var(--ember); }
+
+  .layers-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 600px) {
+    .layers-grid { grid-template-columns: 1fr; }
+  }
+  .layer-box {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .layer-box.l-quarantine { border-color: rgba(255,90,31,0.55); }
+  .layer-box.l-warn { border-color: rgba(245,158,11,0.45); }
+  .layer-box.l-pass { border-color: rgba(34,197,94,0.35); }
+  .layer-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .layer-desc {
+    font-size: 12px;
+    color: #CBD5E1;
+  }
+  .vendor-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .v-pill {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(9,11,18,0.65);
+    border: 1px solid var(--border);
+    color: #E2E8F0;
+  }
+  .preview-box {
+    background: #070A10;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: #CBD5E1;
+    word-break: break-word;
+    margin-bottom: 12px;
+  }
+  .receipt-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .grid-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 920px) {
+    .grid-bottom { grid-template-columns: 1fr; }
+  }
+  .trace-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #070A10;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+  }
+  .iso-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .iso-stat {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .iso-k {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .iso-v {
+    font-family: var(--mono);
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  th, td {
+    text-align: left;
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--mono);
+  }
+  th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+  .empty {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 14px 4px;
+  }
+  .table-wrap { overflow-x: auto; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <section class="hero">
+    <img src="/hero.jpg" alt="Flint Box-Seal vault prism firewall deflecting poisoned shard">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>Fly.io Hack-mas 2026 &middot; Box Partner Entry</div>
+        <h1>Flint Box-Seal</h1>
+        <p class="subtitle">Zero-key deal-room firewall running inside a Fly.io Sprite with dual Sprites Connectors: native Box OAuth + live PQC vendor TLS attestation. Zero secrets inside app memory.</p>
+        <div class="hero-badges">
+          <span class="chip chip-blue">Connector 1: box OAuth</span>
+          <span class="chip chip-green">Connector 2: flint-canary-audit</span>
+          <span class="chip" id="hdr-env-chip">env secrets: checking...</span>
+          <span class="chip" id="hdr-ledger-chip">ledger: 0 / 200</span>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn-primary" id="btn-scan-all">Scan All 5 Files</button>
+        <button class="btn-ghost" id="btn-refresh">Refresh Live Box</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="banner-note" id="box-ai-note">
+    Loading Box OAuth connector &amp; Box AI probe status...
+  </div>
+
+  <div class="grid-main">
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">Live Box Folder: Flint-Box-Seal-Demo</h2>
+        <span class="card-meta" id="files-meta">connecting...</span>
+      </div>
+      <div class="file-list" id="file-list">
+        <div class="empty">Listing files through Box OAuth Connector...</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">4-Layer Firewall Verdict</h2>
+        <span class="card-meta" id="scan-status">ready</span>
+      </div>
+      <div id="verdict-panel">
+        <div class="empty">Click "Scan Live From Box" on any file to fetch bytes straight from Box via the OAuth Connector gateway, run all 4 firewall layers, and mint a canonical SHA-256 audit receipt.</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="grid-bottom">
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">Dual-Connector Zero-Key Architecture</h2>
+        <span class="card-meta">NO Auth header set by app</span>
+      </div>
+      <svg class="trace-svg" viewBox="0 0 560 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dual-connector architecture diagram">
+        <defs>
+          <marker id="arrBlue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#3B82F6"/>
+          </marker>
+          <marker id="arrGreen" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#22C55E"/>
+          </marker>
+          <marker id="arrEmber" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#FF5A1F"/>
+          </marker>
+        </defs>
+        <rect x="14" y="64" width="110" height="62" rx="10" fill="#101522" stroke="#334155" stroke-width="1.5"/>
+        <text x="69" y="90" text-anchor="middle" fill="#F1F5F9" font-family="ui-monospace,monospace" font-size="11" font-weight="700">Deal Room</text>
+        <text x="69" y="108" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="9.5">Browser UI</text>
+
+        <rect x="168" y="42" width="166" height="106" rx="12" fill="#101522" stroke="#0061D5" stroke-width="2"/>
+        <text x="251" y="68" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace,monospace" font-size="10" font-weight="700">FLY.IO SPRITE</text>
+        <text x="251" y="86" text-anchor="middle" fill="#F1F5F9" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">flint-box-seal</text>
+        <text x="251" y="106" text-anchor="middle" fill="#22C55E" font-family="ui-monospace,monospace" font-size="9.5">0 env secrets &middot; 0 Auth hdr</text>
+        <text x="251" y="124" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace,monospace" font-size="9">4-Layer Firewall + SHA-256</text>
+
+        <rect x="382" y="18" width="164" height="58" rx="10" fill="#0B1930" stroke="#0061D5" stroke-width="1.5"/>
+        <text x="464" y="41" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700">box OAuth Gateway</text>
+        <text x="464" y="59" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace,monospace" font-size="9">api.box.com (no del/admin)</text>
+
+        <rect x="382" y="114" width="164" height="58" rx="10" fill="#0C1F17" stroke="#22C55E" stroke-width="1.5"/>
+        <text x="464" y="137" text-anchor="middle" fill="#86EFAC" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700">flint-canary-audit</text>
+        <text x="464" y="155" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace,monospace" font-size="9">Live TLS 1.3 PQC probe</text>
+
+        <line x1="124" y1="95" x2="164" y2="95" stroke="#3B82F6" stroke-width="2" marker-end="url(#arrBlue)"/>
+        <line x1="334" y1="74" x2="378" y2="49" stroke="#3B82F6" stroke-width="2" marker-end="url(#arrBlue)"/>
+        <line x1="334" y1="116" x2="378" y2="141" stroke="#22C55E" stroke-width="2" marker-end="url(#arrGreen)"/>
+        <line x1="251" y1="148" x2="251" y2="178" stroke="#FF5A1F" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrEmber)"/>
+        <text x="260" y="176" fill="#FDBA74" font-family="ui-monospace,monospace" font-size="9">NVMe FIFO-200 Receipt Ledger (no IPs)</text>
+      </svg>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">Live Zero-Secret Isolation Check</h2>
+        <span class="badge b-idle" id="iso-badge">checking</span>
+      </div>
+      <div class="iso-grid" id="iso-grid">
+        <div class="iso-stat"><div class="iso-k">Env secret key hits</div><div class="iso-v">...</div></div>
+        <div class="iso-stat"><div class="iso-k">Outbound Auth header</div><div class="iso-v">...</div></div>
+        <div class="iso-stat"><div class="iso-k">/proc/self/environ</div><div class="iso-v">...</div></div>
+        <div class="iso-stat"><div class="iso-k">Connectors allowed</div><div class="iso-v">...</div></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">NVMe Audit Receipt Ledger (Bounded FIFO-200, Zero Client IPs)</h2>
+      <span class="card-meta" id="ledger-meta">0 entries</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Time (UTC)</th>
+            <th>File</th>
+            <th>Verdict</th>
+            <th>L1 / L2 / L3 / L4</th>
+            <th>Vendor TLS</th>
+            <th>Receipt SHA-256</th>
+          </tr>
+        </thead>
+        <tbody id="ledger-body">
+          <tr><td colspan="6" class="empty">No audit receipts yet. Scan a file above.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const fileResults = new Map();
+  let currentFiles = [];
+  let activeFileId = null;
+
+  const el = (tag, cls, text) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  };
+
+  function verdictBadgeClass(v) {
+    if (v === 'PASS') return 'badge b-pass';
+    if (v === 'WARN') return 'badge b-warn';
+    if (v === 'QUARANTINE' || v === 'FAIL') return 'badge b-quarantine';
+    return 'badge b-idle';
+  }
+
+  function clear(node) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+  }
+
+  function renderFiles() {
+    const list = document.getElementById('file-list');
+    clear(list);
+    if (!currentFiles.length) {
+      list.appendChild(el('div', 'empty', 'No files found in Flint-Box-Seal-Demo.'));
+      return;
+    }
+    for (const f of currentFiles) {
+      const row = el('div', f.id === activeFileId ? 'file-row active' : 'file-row');
+      const left = el('div');
+      left.appendChild(el('div', 'file-name', f.name));
+      left.appendChild(el('div', 'file-sub', `id=${f.id} · ${f.size} B`));
+      const right = el('div', 'file-right');
+      const prev = fileResults.get(f.id);
+      if (prev) {
+        right.appendChild(el('span', verdictBadgeClass(prev.verdict), prev.verdict));
+      }
+      const btn = el('button', 'btn-primary btn-sm', prev ? 'Re-scan' : 'Scan Live From Box');
+      btn.addEventListener('click', () => scanFile(f.id, btn));
+      right.appendChild(btn);
+      row.appendChild(left);
+      row.appendChild(right);
+      list.appendChild(row);
+    }
+  }
+
+  function downloadReceipt(receipt) {
+    const blob = new Blob([JSON.stringify(receipt, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `box-seal-receipt-${receipt.fileId}-${receipt.verdict}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function renderVerdict(data) {
+    const panel = document.getElementById('verdict-panel');
+    clear(panel);
+    const vClass =
+      data.verdict === 'PASS' ? 'verdict-big v-pass' :
+      data.verdict === 'WARN' ? 'verdict-big v-warn' :
+      'verdict-big v-quarantine';
+
+    const hero = el('div', 'verdict-hero');
+    const left = el('div');
+    left.appendChild(el('div', 'card-meta', `LIVE BOX FILE · ${data.file.name}`));
+    left.appendChild(el('div', vClass, data.verdict));
+    hero.appendChild(left);
+    const right = el('div');
+    right.appendChild(el('span', verdictBadgeClass(data.verdict), data.verdict));
+    hero.appendChild(right);
+    panel.appendChild(hero);
+
+    const grid = el('div', 'layers-grid');
+    for (const layer of data.layers) {
+      const box = el('div', `layer-box l-${layer.verdict.toLowerCase()}`);
+      const head = el('div', 'layer-head');
+      head.appendChild(el('span', null, layer.name));
+      head.appendChild(el('span', verdictBadgeClass(layer.verdict), layer.verdict));
+      box.appendChild(head);
+      box.appendChild(el('div', 'layer-desc', layer.summary));
+      if (layer.id === 'vendor_tls_pqc' && Array.isArray(layer.vendors) && layer.vendors.length) {
+        const pills = el('div', 'vendor-pills');
+        for (const v of layer.vendors) {
+          pills.appendChild(
+            el('span', 'v-pill', `${v.host}: ${v.selectedGroup || v.posture} (${v.verdict})`)
+          );
+        }
+        box.appendChild(pills);
+      }
+      grid.appendChild(box);
+    }
+    panel.appendChild(grid);
+
+    panel.appendChild(el('div', 'card-meta', 'Redacted Safe Content Preview (secrets never echoed raw)'));
+    panel.appendChild(el('div', 'preview-box', data.redactedPreview));
+
+    const rRow = el('div', 'receipt-row');
+    rRow.appendChild(el('span', null, `Receipt SHA-256: ${data.receipt.receiptHash.slice(0, 24)}...`));
+    const dlBtn = el('button', 'btn-ghost btn-sm', 'Download Receipt JSON');
+    dlBtn.addEventListener('click', () => downloadReceipt(data.receipt));
+    rRow.appendChild(dlBtn);
+    panel.appendChild(rRow);
+  }
+
+  async function scanFile(fileId, triggerBtn) {
+    activeFileId = fileId;
+    document.getElementById('scan-status').textContent = `scanning ${fileId}...`;
+    if (triggerBtn) triggerBtn.disabled = true;
+    try {
+      const resp = await fetch('/api/box/scan', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fileId }),
+      });
+      const data = await resp.json();
+      if (!resp.ok || !data.ok) {
+        document.getElementById('scan-status').textContent = `error: ${data.error || resp.status}`;
+        return;
+      }
+      fileResults.set(fileId, data);
+      renderFiles();
+      renderVerdict(data);
+      document.getElementById('scan-status').textContent = `completed · ${data.verdict}`;
+      await loadLedger();
+    } catch {
+      document.getElementById('scan-status').textContent = 'network error';
+    } finally {
+      if (triggerBtn) triggerBtn.disabled = false;
+    }
+  }
+
+  async function scanAll() {
+    const btn = document.getElementById('btn-scan-all');
+    btn.disabled = true;
+    try {
+      for (const f of currentFiles) {
+        await scanFile(f.id, null);
+      }
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function loadFiles() {
+    const resp = await fetch('/api/box/files');
+    const data = await resp.json();
+    if (!resp.ok || !data.ok) {
+      document.getElementById('files-meta').textContent = 'connector error';
+      return;
+    }
+    currentFiles = data.files || [];
+    document.getElementById('files-meta').textContent = `${data.fileCount} live file(s)`;
+    document.getElementById('box-ai-note').textContent = data.boxAiNote;
+    renderFiles();
+  }
+
+  async function loadIsolation() {
+    const resp = await fetch('/api/isolation');
+    const data = await resp.json();
+    const badge = document.getElementById('iso-badge');
+    badge.className = verdictBadgeClass(data.verdict);
+    badge.textContent = data.verdict;
+    document.getElementById('hdr-env-chip').textContent =
+      `env secrets: ${data.envSecretKeyHits} key / ${data.envSecretValueHits} val`;
+
+    const grid = document.getElementById('iso-grid');
+    clear(grid);
+    const stats = [
+      ['Env secret key hits', `${data.envSecretKeyHits} / ${data.envTotalKeys} keys`],
+      ['Outbound Auth header', String(data.outboundAuthHeaderSetByApp)],
+      ['/proc/self/environ', data.procCheck.procReadOk ? `${data.procCheck.procSecretHits} hits` : 'INCONCLUSIVE'],
+      ['Connectors allowed', `${data.connectors.filter((c) => c.connected).length} / ${data.connectors.length}`],
+    ];
+    for (const [k, v] of stats) {
+      const box = el('div', 'iso-stat');
+      box.appendChild(el('div', 'iso-k', k));
+      box.appendChild(el('div', 'iso-v', v));
+      grid.appendChild(box);
+    }
+  }
+
+  async function loadLedger() {
+    const resp = await fetch('/api/ledger?limit=25');
+    const data = await resp.json();
+    document.getElementById('ledger-meta').textContent = `${data.count} / ${data.maxEntries} entries`;
+    document.getElementById('hdr-ledger-chip').textContent = `ledger: ${data.count} / ${data.maxEntries}`;
+    const body = document.getElementById('ledger-body');
+    clear(body);
+    if (!data.entries || !data.entries.length) {
+      const tr = el('tr');
+      const td = el('td', 'empty', 'No audit receipts yet. Scan a file above.');
+      td.colSpan = 6;
+      tr.appendChild(td);
+      body.appendChild(tr);
+      return;
+    }
+    for (const e of data.entries) {
+      const tr = el('tr');
+      tr.appendChild(el('td', null, e.scannedAt.slice(11, 19)));
+      tr.appendChild(el('td', null, e.fileName));
+      const vtd = el('td');
+      vtd.appendChild(el('span', verdictBadgeClass(e.verdict), e.verdict));
+      tr.appendChild(vtd);
+      const ls = e.layerSummary || {};
+      tr.appendChild(el('td', null, `${ls.promptInjection}/${ls.homoglyphWire}/${ls.dlpSecrets}/${ls.vendorTlsPqc}`));
+      const vText = (e.vendors || []).map((v) => `${v.host}:${v.selectedGroup || v.verdict}`).join(', ') || 'none';
+      tr.appendChild(el('td', null, vText));
+      tr.appendChild(el('td', null, `${e.receiptHash.slice(0, 14)}...`));
+      body.appendChild(tr);
+    }
+  }
+
+  async function refreshAll() {
+    await Promise.all([loadFiles(), loadIsolation(), loadLedger()]);
+  }
+
+  document.getElementById('btn-scan-all').addEventListener('click', scanAll);
+  document.getElementById('btn-refresh').addEventListener('click', refreshAll);
+  refreshAll();
+})();
+</script>
+</body>
+</html>
