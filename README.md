@@ -3,6 +3,15 @@
 > **Zero-Key Deal-Room Firewall for Box on Fly.io Sprites**
 
 [![PQC TLS r7ai.xyz](https://pqc.r7ai.xyz/badge/r7ai.xyz.svg)](https://pqc.r7ai.xyz/badge)
+[![15s Launch Teaser (MP4)](https://img.shields.io/badge/15s_LAUNCH_TEASER-WATCH_MP4-2dd4a7?style=for-the-badge)](https://github.com/R7lab/flint-box-seal/releases/download/v1.0.0/flint-box-seal-launch-15s.mp4)
+
+<p align="center">
+  <a href="https://github.com/R7lab/flint-box-seal/releases/download/v1.0.0/flint-box-seal-launch-15s.mp4">
+    <img src="https://github.com/R7lab/flint-box-seal/releases/download/v1.0.0/flint-box-seal-launch-15s.gif" alt="Flint Box-Seal — 15s Launch Teaser (click to watch MP4)" width="900">
+  </a>
+  <br>
+  <sub><b><a href="https://github.com/R7lab/flint-box-seal/releases/download/v1.0.0/flint-box-seal-launch-15s.mp4">▶ Watch 15s Launch Teaser (MP4)</a></b> · <a href="https://flint-box-seal-casbr.sprites.app">Live Sprite Demo</a></sub>
+</p>
 
 ![Flint Box-Seal — Zero-Key Deal-Room Firewall for Box on Fly.io Sprites](assets/og.png)
 
